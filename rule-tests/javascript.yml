@@ -580,10 +580,13 @@ valid:
   - "['1', '2'].map(x => parseInt(x));"
   - 'await new Promise(resolve => setTimeout(resolve));'
   - 'Promise.all(urls.map(url => fetch(url)));'
-invalid:
   - 'a.map(x => f(x));'
-  - 'a.map((x) => f(x));'
-  - 'a.map(x => Number(x));'
+  - 'a?.forEach(x => f(x));'
+  - 'a.filter((x) => f(x));'
+invalid:
+  - 'f(x => g(x));'
+  - 'a.then((x) => f(x));'
+  - 'a.on(x => Number(x));'
   - 'promise.then((user) => render(user)).catch(e => report(e));'
 ---
 id: no-single-parameter-brackets-javascript
