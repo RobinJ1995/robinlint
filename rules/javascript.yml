@@ -135,7 +135,20 @@ rule:
     - pattern: $X => $F($X)
     - pattern: ($X) => $F($X)
   not:
-    regex: ^async\b
+    any:
+      - regex: ^async\b
+      # Array callbacks also get the index and the array, which a function with more parameters
+      # would take, e.g. a.map(s => normalise(s)) for normalise = (s, replacement = '') => ...
+      - inside:
+          kind: arguments
+          inside:
+            kind: call_expression
+            has:
+              field: function
+              kind: member_expression
+              has:
+                field: property
+                regex: ^(map|flatMap|forEach|filter|find|findIndex|findLast|findLastIndex|some|every)$
 constraints:
   F:
     kind: identifier
